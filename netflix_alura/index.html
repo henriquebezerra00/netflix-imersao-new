@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Selecionar Perfil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <body>
+    <main>
+        <h1>Quem está assistindo?</h1>
+         <section aria-label="Perfis disponíveis">
+          <nav>
+            <ul class="profiles" aria-label="Perfis disponíveis">
+              <li>
+                <a href="catalogo/catalogo.html" class="profile">
+                  <figure>
+                    <img src="assests/Gemini_Generated_Image_wqbs5xwqbs5xwqbs.png" alt="Ícone do perfil padrão">
+                    <figcaption>Perfil 1</figcaption>
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a href="catalogo/catalogo.html" class="profile">
+                  <figure>
+                    <img src="assests/image.png" alt="Ícone do perfil padrão">
+                    <figcaption>Perfil 2</figcaption>
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a href="catalogo/catalogo.html" class="profile">
+                  <figure>
+                    <img src="assests/image copy.png" alt="Ícone do perfil padrão">
+                    <figcaption>Perfil 3</figcaption>
+                  </figure>
+                </a>
+              </li>
+              <li>
+                <a href="catalogo/catalogo.html" class="profile">
+                  <figure>
+                    <img src="assests/Gemini_Generated_Image_6ho2ok6ho2ok6ho2 (1).png" alt="Ícone do perfil padrão">
+                    <figcaption>Perfil 4</figcaption>
+                  </figure>
+                </a>
+              </li>
+            </ul>
+          </nav>
+         </section>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const profiles = document.querySelectorAll('.profiles .profile');
+
+            profiles.forEach(profile => {
+                profile.addEventListener('click', function(event) {
+                    event.preventDefault();
+
+                    const img = profile.querySelector('img');
+                    const caption = profile.querySelector('figcaption');
+
+                    const nomePerfil = caption ? caption.textContent.trim() : 'Perfil';
+                    const imagemPerfil = img ? img.src : '';
+
+                    localStorage.setItem('perfilAtivoNome', nomePerfil);
+                    localStorage.setItem('perfilAtivoImagem', imagemPerfil);
+
+                    window.location.href = profile.href;
+                });
+            });
+        });
+    </script>
+    <script src="js/main2.js"></script>
+</body>
+</html>
